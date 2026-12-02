@@ -1,0 +1,170 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+         text-decoration:underline;
+         color: blue;
+        }
+        body{
+            padding: 0px;
+            margin: 0px;
+            background-color: wheat;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        img{
+            height: 180px;
+            width: 200px;
+        }
+        #big{
+            height: 250px;
+            width: 450px;
+        }
+        
+    </style>
+</head>
+<body>
+    <center>
+        <h1><b>image gallery</b></h1>
+        <img src="img11.png" onclick="show(0)"/>
+        <img src="img12.png" onclick="show(1)"/>
+        <img src="img13.png" onclick="show(2)"/>
+    <br>
+    <img id="big"  src="img12.png"/>
+    <br><br>
+<button onclick="prev()">prev</button>
+<button onclick="next()">next</button>
+<button onclick="autoplay()">autoplay</button>
+<button onclick="stop">stop</button>
+
+    </center>
+<script>
+
+let images =[
+`img11.png,img12.png,img13.png`
+];
+let i = 0, timmer;
+
+for(i = 0; i<3 ;i ++){
+function show(n){
+// document.getElementById("show").innerHTML(images)
+// document.innerHTML(images);
+
+}
+}
+function next(){
+i++;
+if(i == 3) i= 1
+show(i)
+}
+
+function prev(){
+i--;
+if( i < 3) i =2
+show(i)    
+}
+
+function autoplay(){
+    timmer = setInterval(next, 2000);
+}
+
+function stop(){
+    clearInterval(2000);
+}
+
+</script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        h1 {
+            text-decoration: underline;
+            color: blue;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+            background-color: wheat;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        img {
+            height: 180px;
+            width: 200px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        #big {
+            height: 250px;
+            width: 450px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h1>Image gallery</h1>
+
+        <img src="img11.png" alt="Gallery image 1" onclick="show(0)">
+        <img src="img12.png" alt="Gallery image 2" onclick="show(1)">
+        <img src="img13.png" alt="Gallery image 3" onclick="show(2)">
+
+        <br>
+        <img id="big" src="img11.png" alt="Selected gallery image">
+        <br><br>
+
+        <button onclick="prev()">Prev</button>
+        <button onclick="next()">Next</button>
+        <button onclick="autoplay()">Autoplay</button>
+        <button onclick="stop()">Stop</button>
+    </center>
+
+    <script>
+        const images = ["img11.png", "img12.png", "img13.png"];
+        let currentIndex = 0;
+        let timer = null;
+
+        function show(index) {
+            currentIndex = index;
+            document.getElementById("big").src = images[currentIndex];
+        }
+
+        function next() {
+            currentIndex = (currentIndex + 1) % images.length;
+            show(currentIndex);
+        }
+
+        function prev() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            show(currentIndex);
+        }
+
+        function autoplay() {
+            if (timer === null) {
+                timer = setInterval(next, 2000);
+            }
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+    </script>
+</body>
+</html>
